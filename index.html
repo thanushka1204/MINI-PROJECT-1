@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#2563EB" />
+  <meta name="description" content="Smart Study Planner — Modern college study planner with timetable, assignments, exam reminders, progress charts, smart suggestions, and Firebase cloud sync." />
+  <title>Smart Study Planner — College Student Hub</title>
+
+  <!-- Inline Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='%232563EB'/><stop offset='100%' stop-color='%230EA5E9'/></linearGradient></defs><rect width='64' height='64' rx='16' fill='url(%23g)'/><path d='M16 25l16-8 16 8-16 8-16-8zm6 9v9c0 3 4.5 6 10 6s10-3 10-6v-9l-10 5-10-5z' fill='white'/></svg>" />
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/styles.css" />
+
+  <!-- Icons (Lucide) & Charts (Chart.js) -->
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+</head>
+<body>
+  <!-- Splash / Initializing Loader -->
+  <div id="boot-loader" class="boot-loader" aria-live="polite">
+    <div class="boot-brand">
+      <div class="brand-mark lg">
+        <i data-lucide="graduation-cap"></i>
+      </div>
+      <h2>Smart Study Planner</h2>
+      <p>Preparing your study workspace…</p>
+      <div class="boot-spinner"></div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- AUTH SCREEN (Shown when signed out)                                   -->
+  <!-- ===================================================================== -->
+  <section id="auth-screen" class="auth-screen hidden" aria-label="Sign in">
+    <div class="auth-wrapper">
+      <!-- Left Showcase Panel -->
+      <div class="auth-showcase">
+        <div class="auth-showcase-brand">
+          <div class="brand-mark">
+            <i data-lucide="graduation-cap"></i>
+          </div>
+          <span>Smart Study Planner</span>
+        </div>
+
+        <div class="auth-showcase-copy">
+          <span class="pill-badge light">Built for College Students</span>
+          <h1>Plan smarter.<br />Stress less.<br />Ace every semester.</h1>
+          <p>
+            Unify your daily study timetable, assignments, exam countdowns, and
+            live progress analytics—backed by Firebase cloud sync and smart time
+            suggestions.
+          </p>
+        </div>
+
+        <div class="auth-feature-grid">
+          <div class="auth-feature-card">
+            <i data-lucide="calendar-clock"></i>
+            <div>
+              <strong>Dynamic Timetable</strong>
+              <span>Conflict alerts &amp; one-click logging</span>
+            </div>
+          </div>
+          <div class="auth-feature-card">
+            <i data-lucide="bar-chart-3"></i>
+            <div>
+              <strong>Progress Analytics</strong>
+              <span>Daily &amp; weekly charts with % goals</span>
+            </div>
+          </div>
+          <div class="auth-feature-card">
+            <i data-lucide="bell-ring"></i>
+            <div>
+              <strong>Exam Notifications</strong>
+              <span>Countdowns &amp; live reminders</span>
+            </div>
+          </div>
+          <div class="auth-feature-card">
+            <i data-lucide="sparkles"></i>
+            <div>
+              <strong>Smart Suggestions</strong>
+              <span>Actionable time-management tips</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Form Panel -->
+      <div class="auth-form-panel">
+        <div class="auth-card">
+          <div class="auth-mobile-brand">
+            <div class="brand-mark sm"><i data-lucide="graduation-cap"></i></div>
+            <span>Smart Study Planner</span>
+          </div>
+
+          <div class="auth-tabs" role="tablist">
+            <button type="button" class="auth-tab active" data-auth-tab="login" role="tab" aria-selected="true">Sign In</button>
+            <button type="button" class="auth-tab" data-auth-tab="signup" role="tab" aria-selected="false">Create Account</button>
+          </div>
+
+          <div id="auth-firebase-banner" class="info-callout hidden"></div>
+          <div id="auth-error" class="form-error hidden" role="alert"></div>
+
+          <!-- Login Form -->
+          <form id="login-form" class="auth-form" novalidate>
+            <div class="field">
+              <label for="login-email">College or Personal Email</label>
+              <div class="input-icon-wrap">
+                <i data-lucide="mail"></i>
+                <input id="login-email" type="email" placeholder="you@university.edu" autocomplete="email" required />
+              </div>
+            </div>
+            <div class="field">
+              <div class="field-label-row">
+                <label for="login-password">Password</label>
+                <button type="button" id="forgot-pw-btn" class="link-btn">Forgot password?</button>
+              </div>
+              <div class="input-icon-wrap">
+                <i data-lucide="lock"></i>
+                <input id="login-password" type="password" placeholder="Enter your password" autocomplete="current-password" required />
+                <button type="button" class="pw-toggle" data-toggle-pw="login-password" aria-label="Show password">
+                  <i data-lucide="eye"></i>
+                </button>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block" id="login-submit-btn">
+              <i data-lucide="log-in"></i>
+              <span>Sign In to Workspace</span>
+            </button>
+          </form>
+
+          <!-- Sign Up Form -->
+          <form id="signup-form" class="auth-form hidden" novalidate>
+            <div class="field">
+              <label for="signup-name">Full Name</label>
+              <div class="input-icon-wrap">
+                <i data-lucide="user"></i>
+                <input id="signup-name" type="text" placeholder="e.g., Maya Patel" autocomplete="name" required />
+              </div>
+            </div>
+            <div class="field">
+              <label for="signup-email">Email Address</label>
+              <div class="input-icon-wrap">
+                <i data-lucide="mail"></i>
+                <input id="signup-email" type="email" placeholder="maya@university.edu" autocomplete="email" required />
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="signup-major">Major</label>
+                <input id="signup-major" type="text" placeholder="Computer Science" />
+              </div>
+              <div class="field">
+                <label for="signup-year">Year / Semester</label>
+                <input id="signup-year" type="text" placeholder="Sophomore" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="signup-password">Password</label>
+              <div class="input-icon-wrap">
+                <i data-lucide="lock"></i>
+                <input id="signup-password" type="password" placeholder="At least 6 characters" autocomplete="new-password" required minlength="6" />
+                <button type="button" class="pw-toggle" data-toggle-pw="signup-password" aria-label="Show password">
+                  <i data-lucide="eye"></i>
+                </button>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block" id="signup-submit-btn">
+              <i data-lucide="user-plus"></i>
+              <span>Create Student Account</span>
+            </button>
+          </form>
+
+          <div class="auth-divider"><span>or continue with</span></div>
+
+          <button type="button" id="google-signin-btn" class="btn btn-outline btn-block">
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#4285F4" d="M23.52 12.27c0-.85-.08-1.68-.22-2.48H12v4.69h6.46a5.52 5.52 0 0 1-2.4 3.62v3h3.88c2.27-2.09 3.58-5.17 3.58-8.83z"/>
+              <path fill="#34A853" d="M12 24c3.24 0 5.95-1.07 7.94-2.9l-3.88-3c-1.07.72-2.45 1.15-4.06 1.15-3.12 0-5.77-2.11-6.72-4.95H1.28v3.1A12 12 0 0 0 12 24z"/>
+              <path fill="#FBBC05" d="M5.28 14.3a7.2 7.2 0 0 1 0-4.6V6.6H1.28a12 12 0 0 0 0 10.8l4-3.1z"/>
+              <path fill="#EA4335" d="M12 4.75c1.76 0 3.34.61 4.58 1.8l3.43-3.43C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.28 6.6l4 3.1C6.23 6.86 8.88 4.75 12 4.75z"/>
+            </svg>
+            <span>Continue with Google</span>
+          </button>
+
+          <button type="button" id="demo-mode-btn" class="btn btn-soft btn-block">
+            <i data-lucide="rocket"></i>
+            <span>Try Demo Mode (Sample Student Data)</span>
+          </button>
+
+          <p class="auth-footnote">
+            Demo mode works instantly in your browser. Connect your own Firebase
+            project anytime in <strong>Settings</strong> or <code>js/firebase-config.js</code>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN APPLICATION SHELL                                                -->
+  <!-- ===================================================================== -->
+  <div id="app-shell" class="app-shell hidden">
+    <!-- Mobile Sidebar Overlay -->
+    <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+
+    <!-- Left Sidebar Navigation -->
+    <aside id="sidebar" class="sidebar" aria-label="Main navigation">
+      <div class="sidebar-header">
+        <a href="#dashboard" class="sidebar-brand" data-nav="dashboard">
+          <div class="brand-mark sm">
+            <i data-lucide="graduation-cap"></i>
+          </div>
+          <div class="brand-text">
+            <strong>Smart Study</strong>
+            <span>Planner</span>
+          </div>
+        </a>
+        <button type="button" class="icon-btn sidebar-close-btn" id="sidebar-close-btn" aria-label="Close navigation">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <span class="nav-section-label">Workspace</span>
+        <button type="button" class="nav-item active" data-nav="dashboard">
+          <i data-lucide="layout-dashboard"></i>
+          <span>Dashboard</span>
+        </button>
+        <button type="button" class="nav-item" data-nav="subjects">
+          <i data-lucide="book-open"></i>
+          <span>Subjects</span>
+          <span class="nav-badge neutral" id="nav-badge-subjects">0</span>
+        </button>
+        <button type="button" class="nav-item" data-nav="timetable">
+          <i data-lucide="calendar-days"></i>
+          <span>Timetable</span>
+        </button>
+        <button type="button" class="nav-item" data-nav="tasks">
+          <i data-lucide="check-square"></i>
+          <span>Tasks &amp; Assignments</span>
+          <span class="nav-badge" id="nav-badge-tasks">0</span>
+        </button>
+
+        <span class="nav-section-label">Insights</span>
+        <button type="button" class="nav-item" data-nav="reminders">
+          <i data-lucide="bell-ring"></i>
+          <span>Reminders &amp; Exams</span>
+          <span class="nav-badge danger hidden" id="nav-badge-reminders">0</span>
+        </button>
+        <button type="button" class="nav-item" data-nav="progress">
+          <i data-lucide="bar-chart-3"></i>
+          <span>Progress &amp; Charts</span>
+        </button>
+        <button type="button" class="nav-item" data-nav="suggestions">
+          <i data-lucide="sparkles"></i>
+          <span>Smart Suggestions</span>
+          <span class="nav-badge accent" id="nav-badge-suggestions">0</span>
+        </button>
+
+        <span class="nav-section-label">System</span>
+        <button type="button" class="nav-item" data-nav="settings">
+          <i data-lucide="settings"></i>
+          <span>Settings &amp; Cloud</span>
+        </button>
+      </nav>
+
+      <!-- Compact Daily Goal Progress Widget -->
+      <div class="sidebar-goal-card">
+        <div class="sidebar-goal-head">
+          <span>Today's Goal</span>
+          <strong id="sidebar-goal-pct">0%</strong>
+        </div>
+        <div class="progress-track light">
+          <div class="progress-fill" id="sidebar-goal-bar" style="width:0%"></div>
+        </div>
+        <p id="sidebar-goal-sub">0h of 4h studied today</p>
+      </div>
+
+      <!-- User Profile Footer -->
+      <div class="sidebar-footer">
+        <div class="user-chip">
+          <div class="user-avatar" id="sidebar-avatar">S</div>
+          <div class="user-meta">
+            <strong id="sidebar-user-name">Student</strong>
+            <span id="sidebar-sync-status">
+              <span class="status-dot demo"></span> Demo Mode
+            </span>
+          </div>
+          <button type="button" class="icon-btn" id="signout-btn" title="Sign Out" aria-label="Sign Out">
+            <i data-lucide="log-out"></i>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Column -->
+    <div class="main-column">
+      <!-- Sticky Topbar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="Open menu">
+            <i data-lucide="menu"></i>
+          </button>
+          <div class="topbar-titles">
+            <h1 id="page-title">Dashboard</h1>
+            <p id="page-subtitle">Your college study command center</p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <!-- Focus Pomodoro Pill -->
+          <button type="button" class="focus-pill" id="focus-pill-btn" title="Open Focus Timer">
+            <span class="focus-dot" id="focus-dot"></span>
+            <i data-lucide="timer"></i>
+            <span id="focus-pill-label" class="tabular">25:00</span>
+          </button>
+
+          <!-- Quick Add Button -->
+          <button type="button" class="btn btn-primary btn-sm quick-add-btn" id="quick-add-btn">
+            <i data-lucide="plus"></i>
+            <span class="hide-xs">Quick Add</span>
+          </button>
+
+          <!-- Notifications Dropdown -->
+          <div class="notif-wrap">
+            <button type="button" class="icon-btn notif-btn" id="notif-btn" aria-label="Notifications" aria-expanded="false">
+              <i data-lucide="bell"></i>
+              <span class="notif-count hidden" id="notif-count">0</span>
+            </button>
+            <div class="notif-popover hidden" id="notif-popover" role="region" aria-label="Exam and study alerts">
+              <div class="notif-popover-head">
+                <strong>Alerts &amp; Exams</strong>
+                <button type="button" class="link-btn" id="notif-mark-all">Mark all read</button>
+              </div>
+              <div class="notif-list" id="notif-list"></div>
+              <div class="notif-popover-foot">
+                <button type="button" class="link-btn" data-nav="reminders">View all reminders &rarr;</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Demo Mode Subtle Banner -->
+      <div id="demo-banner" class="demo-banner hidden">
+        <div class="demo-banner-text">
+          <i data-lucide="cloud-off"></i>
+          <span><strong>Demo Mode:</strong> Changes are saved locally in your browser.</span>
+        </div>
+        <div class="demo-banner-actions">
+          <button type="button" class="btn btn-sm btn-outline-light" id="demo-connect-btn">Connect Firebase</button>
+          <button type="button" class="icon-btn xs" id="demo-banner-close" aria-label="Dismiss notice">
+            <i data-lucide="x"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Dynamic SPA View Outlet -->
+      <main id="view-container" class="view-container" tabindex="-1"></main>
+    </div>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="bottom-nav" aria-label="Mobile quick navigation">
+      <button type="button" class="bottom-nav-item active" data-nav="dashboard">
+        <i data-lucide="layout-dashboard"></i>
+        <span>Home</span>
+      </button>
+      <button type="button" class="bottom-nav-item" data-nav="timetable">
+        <i data-lucide="calendar-days"></i>
+        <span>Timetable</span>
+      </button>
+      <button type="button" class="bottom-nav-item" data-nav="tasks">
+        <i data-lucide="check-square"></i>
+        <span>Tasks</span>
+      </button>
+      <button type="button" class="bottom-nav-item" data-nav="progress">
+        <i data-lucide="bar-chart-3"></i>
+        <span>Progress</span>
+      </button>
+      <button type="button" class="bottom-nav-item" id="bottom-more-btn">
+        <i data-lucide="grid-2x2"></i>
+        <span>More</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL OVERLAY (Shared Dynamic Forms & Focus Timer)                    -->
+  <!-- ===================================================================== -->
+  <div id="modal-overlay" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-dialog" id="modal-dialog">
+      <div class="modal-header">
+        <h2 id="modal-title">Modal</h2>
+        <button type="button" class="icon-btn" id="modal-close-btn" aria-label="Close dialog">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Floating Mini Focus Timer Dock (Visible while running) -->
+  <div id="focus-dock" class="focus-dock hidden" aria-live="polite">
+    <div class="focus-dock-info">
+      <span class="focus-dock-mode" id="focus-dock-mode">Focus Session</span>
+      <strong id="focus-dock-title">Study Block</strong>
+    </div>
+    <span class="focus-dock-time tabular" id="focus-dock-time">25:00</span>
+    <div class="focus-dock-actions">
+      <button type="button" class="icon-btn xs" id="focus-dock-toggle" aria-label="Pause or resume timer">
+        <i data-lucide="pause"></i>
+      </button>
+      <button type="button" class="icon-btn xs" id="focus-dock-open" aria-label="Expand timer">
+        <i data-lucide="maximize-2"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- Main ES Module Entry -->
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

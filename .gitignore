@@ -1,0 +1,21 @@
+# Dependencies & build outputs
+node_modules/
+dist/
+build/
+.vercel/
+.firebase/
+
+# Environment & local secrets
+.env
+.env.local
+.env.*.local
+serviceAccountKey.json
+firebase-debug.log*
+firestore-debug.log*
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
