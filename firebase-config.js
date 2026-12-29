@@ -15,12 +15,12 @@
 // =============================================================================
 
 export const DEFAULT_FIREBASE_CONFIG = {
-  apiKey: "YOUR_FIREBASE_API_KEY",
-  authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
-  projectId: "YOUR_PROJECT_ID",
-  storageBucket: "YOUR_PROJECT_ID.firebasestorage.app",
-  messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
-  appId: "YOUR_APP_ID"
+  apiKey: "AIzaSyBRA3em32BjepqdKAWKXJALb1WkJh6bXpA",
+  authDomain: "smart-study-planner-dbacf.firebaseapp.com",
+  projectId: "smart-study-planner-dbacf",
+  storageBucket: "smart-study-planner-dbacf.firebasestorage.app",
+  messagingSenderId: "210512295067",
+  appId: "1:210512295067:web:c79be06bfb486af571823e"
 };
 
 const RUNTIME_CONFIG_KEY = "ssp_custom_firebase_config";
